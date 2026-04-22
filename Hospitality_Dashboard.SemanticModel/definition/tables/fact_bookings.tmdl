@@ -1,0 +1,139 @@
+table fact_bookings
+	lineageTag: 7d082417-aade-4594-9155-4b528b9439e3
+
+	column booking_id
+		dataType: string
+		lineageTag: 53a3c917-fb9a-458f-88e3-3843933448d0
+		summarizeBy: none
+		sourceColumn: booking_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column property_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e7d1b84-249e-49c9-b8c2-098b2f3829cb
+		summarizeBy: none
+		sourceColumn: property_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column booking_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a993ebbb-938c-4b97-b409-626478f075ca
+		summarizeBy: none
+		sourceColumn: booking_date
+
+		variation Variation
+			isDefault
+			relationship: b9953c9a-3419-4174-854d-150c07bc966c
+			defaultHierarchy: LocalDateTable_2e65614f-ecde-42c8-9c35-fe1c080591d6.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column check_in_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: db1adcf4-5ddc-44de-b959-696313aba5b5
+		summarizeBy: none
+		sourceColumn: check_in_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column checkout_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b459f3c3-44bd-4803-b463-4a60b14fbc62
+		summarizeBy: none
+		sourceColumn: checkout_date
+
+		variation Variation
+			isDefault
+			relationship: 78958383-3f20-4270-99de-3ef9384da6e9
+			defaultHierarchy: LocalDateTable_580931bb-ed4d-4ebf-bf73-0a08c28fe67d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column no_guests
+		dataType: int64
+		formatString: 0
+		lineageTag: 73eb49c5-fa9f-428c-bfc7-d1f3b5279661
+		summarizeBy: sum
+		sourceColumn: no_guests
+
+		annotation SummarizationSetBy = Automatic
+
+	column room_category
+		dataType: string
+		lineageTag: 5a3467d1-0631-487e-b59d-91fa212c3772
+		summarizeBy: none
+		sourceColumn: room_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column booking_platform
+		dataType: string
+		lineageTag: 63e8db3c-2263-403e-8325-c29ce0d5e168
+		summarizeBy: none
+		sourceColumn: booking_platform
+
+		annotation SummarizationSetBy = Automatic
+
+	column ratings_given
+		dataType: int64
+		formatString: 0
+		lineageTag: 362e1938-7cc1-42d8-8af8-427cb726ea09
+		summarizeBy: sum
+		sourceColumn: ratings_given
+
+		annotation SummarizationSetBy = Automatic
+
+	column booking_status
+		dataType: string
+		lineageTag: 235ace26-1ef3-4254-8c7f-f35ec8a98f2b
+		summarizeBy: none
+		sourceColumn: booking_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column revenue_generated
+		dataType: int64
+		formatString: 0
+		lineageTag: 97a07c91-45d2-456f-990f-e1ab7a72d826
+		summarizeBy: sum
+		sourceColumn: revenue_generated
+
+		annotation SummarizationSetBy = Automatic
+
+	column revenue_realized
+		dataType: int64
+		formatString: 0
+		lineageTag: bcd12837-2c2a-4d97-9332-2fbdee01b50c
+		summarizeBy: sum
+		sourceColumn: revenue_realized
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_bookings = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("C:\Users\suuma\Downloads\input-files-1\Input Files"),
+				    #"C:\Users\suuma\Downloads\input-files-1\Input Files\_fact_bookings csv" = Source{[#"Folder Path"="C:\Users\suuma\Downloads\input-files-1\Input Files\",Name="fact_bookings.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"C:\Users\suuma\Downloads\input-files-1\Input Files\_fact_bookings csv",[Delimiter=",", Columns=12, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"booking_id", type text}, {"property_id", Int64.Type}, {"booking_date", type date}, {"check_in_date", type date}, {"checkout_date", type date}, {"no_guests", Int64.Type}, {"room_category", type text}, {"booking_platform", type text}, {"ratings_given", Int64.Type}, {"booking_status", type text}, {"revenue_generated", Int64.Type}, {"revenue_realized", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,65 @@
+table fact_aggregated_bookings
+	lineageTag: 664bd31c-33e9-4afa-80c1-7a9a83d25b5b
+
+	column property_id
+		dataType: int64
+		formatString: 0
+		lineageTag: d49035c1-04e0-47bd-856d-5ec8d572bda6
+		summarizeBy: none
+		sourceColumn: property_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column check_in_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1244e577-0223-45d0-8b5d-4448c7a6be47
+		summarizeBy: none
+		sourceColumn: check_in_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column room_category
+		dataType: string
+		lineageTag: 84fff937-ae09-4464-9f77-99fb6fc75280
+		summarizeBy: none
+		sourceColumn: room_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column successful_bookings
+		dataType: int64
+		formatString: 0
+		lineageTag: 029a87e5-fec4-4367-a2a9-3564320ace78
+		summarizeBy: sum
+		sourceColumn: successful_bookings
+
+		annotation SummarizationSetBy = Automatic
+
+	column capacity
+		dataType: int64
+		formatString: 0
+		lineageTag: 797cffa3-1f36-4e7f-8f03-ffaa98d8c9c4
+		summarizeBy: sum
+		sourceColumn: capacity
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_aggregated_bookings = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("C:\Users\suuma\Downloads\input-files-1\Input Files"),
+				    #"C:\Users\suuma\Downloads\input-files-1\Input Files\_fact_aggregated_bookings csv" = Source{[#"Folder Path"="C:\Users\suuma\Downloads\input-files-1\Input Files\",Name="fact_aggregated_bookings.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"C:\Users\suuma\Downloads\input-files-1\Input Files\_fact_aggregated_bookings csv",[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"property_id", Int64.Type}, {"check_in_date", type date}, {"room_category", type text}, {"successful_bookings", Int64.Type}, {"capacity", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

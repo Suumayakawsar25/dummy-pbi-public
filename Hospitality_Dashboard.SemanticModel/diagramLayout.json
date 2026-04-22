@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 72,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 541.36163941535983,
+            "y": 0
+          },
+          "nodeIndex": "dim_date",
+          "nodeLineageTag": "10940408-d51b-40ac-b338-4e2c6eeff371",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 32.18475118062986,
+            "y": 287.93489082265563
+          },
+          "nodeIndex": "dim_hotels",
+          "nodeLineageTag": "e13efdc9-d6b7-4519-8c3c-4cf2fd900a27",
+          "size": {
+            "height": 182,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 622,
+            "y": 354
+          },
+          "nodeIndex": "dim_rooms",
+          "nodeLineageTag": "776af593-f74c-43e3-a5a1-863afa12d44c",
+          "size": {
+            "height": 145,
+            "width": 220
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 65.361639415359832,
+            "y": 0
+          },
+          "nodeIndex": "fact_aggregated_bookings",
+          "nodeLineageTag": "664bd31c-33e9-4afa-80c1-7a9a83d25b5b",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 878,
+            "y": 0
+          },
+          "nodeIndex": "fact_bookings",
+          "nodeLineageTag": "7d082417-aade-4594-9155-4b528b9439e3",
+          "size": {
+            "height": 385,
+            "width": 289
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1184.81524881937,
+            "y": 197.5
+          },
+          "nodeIndex": "key_measures",
+          "nodeLineageTag": "17cdfec6-eff0-499c-985c-81bca5a30e69",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

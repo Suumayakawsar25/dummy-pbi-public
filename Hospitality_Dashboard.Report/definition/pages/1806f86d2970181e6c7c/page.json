@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "1806f86d2970181e6c7c",
+  "displayName": "Revenue Tooltip",
+  "displayOption": "ActualSize",
+  "height": 400,
+  "width": 600,
+  "type": "Tooltip"
+}

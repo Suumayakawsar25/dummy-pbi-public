@@ -1,0 +1,79 @@
+table dim_date
+	lineageTag: 10940408-d51b-40ac-b338-4e2c6eeff371
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0688ac9d-ae8b-4464-939f-fbad562d7b71
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: a82ef1e7-643f-4880-8399-02d9ae4b4655
+			defaultHierarchy: LocalDateTable_ccc1bb65-5866-43f4-b0ae-65f230fb6767.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'mmm yy'
+		dataType: dateTime
+		formatString: Mmm yy
+		lineageTag: 42b24455-36a2-4bcd-b08e-00ab36ac9ca9
+		summarizeBy: none
+		sourceColumn: mmm yy
+
+		variation Variation
+			isDefault
+			relationship: 9c219b69-cfa9-4b68-8851-381c8ca1b4d0
+			defaultHierarchy: LocalDateTable_3f0c2bae-5bb3-48b6-9d71-2bd30310a87f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column w = WEEKNUM(dim_date[date])
+		formatString: 0
+		lineageTag: ce4076f2-8143-440b-bed7-c97d0032c22c
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_type = ```
+			
+			 
+			 var wkd = WEEKDAY(dim_date[date]) 
+			
+			 return if(wkd>5 ,"Weekend","Weekday")
+			```
+		lineageTag: 2f41c71a-f1bc-43f1-983f-e1136a8d9b5e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'week no' = "W" & dim_date[w]
+		lineageTag: 54298fac-281c-4406-8774-113ff5269bde
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("C:\Users\suuma\Downloads\input-files-1\Input Files"),
+				    #"C:\Users\suuma\Downloads\input-files-1\Input Files\_dim_date csv" = Source{[#"Folder Path"="C:\Users\suuma\Downloads\input-files-1\Input Files\",Name="dim_date.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"C:\Users\suuma\Downloads\input-files-1\Input Files\_dim_date csv",[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"date", type date}, {"mmm yy", type date}, {"week no", type text}, {"day_type", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"day_type", "week no"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

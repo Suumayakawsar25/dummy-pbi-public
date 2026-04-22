@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Hospitality_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "58f3e97b-16e0-4a7d-883a-c4f82dbea6a9"
+  }
+}

@@ -1,0 +1,36 @@
+table dim_rooms
+	lineageTag: 776af593-f74c-43e3-a5a1-863afa12d44c
+
+	column room_id
+		dataType: string
+		lineageTag: 466e3d09-a7e6-490f-8663-a1349f08ac9b
+		summarizeBy: none
+		sourceColumn: room_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column room_class
+		dataType: string
+		lineageTag: 4689a390-39f6-4c90-b207-85c1e7afa43e
+		summarizeBy: none
+		sourceColumn: room_class
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_rooms = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("C:\Users\suuma\Downloads\input-files-1\Input Files"),
+				    #"C:\Users\suuma\Downloads\input-files-1\Input Files\_dim_rooms csv" = Source{[#"Folder Path"="C:\Users\suuma\Downloads\input-files-1\Input Files\",Name="dim_rooms.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"C:\Users\suuma\Downloads\input-files-1\Input Files\_dim_rooms csv",[Delimiter=",", Columns=2, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Imported CSV",{{"Column1", type text}, {"Column2", type text}}),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"room_id", type text}, {"room_class", type text}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,200 @@
+table key_measures
+	lineageTag: 17cdfec6-eff0-499c-985c-81bca5a30e69
+
+	measure Revenue = SUM(fact_bookings[revenue_realized])
+		formatString: 0
+		lineageTag: 89652814-9041-4809-8c01-454bebfcb7da
+
+	measure 'Total Bookings' = COUNT(fact_bookings[booking_id])
+		formatString: 0
+		lineageTag: 82e7524f-671c-4904-a044-a14470749cce
+
+	measure 'Total Capacity' = sum(fact_aggregated_bookings[capacity])
+		formatString: 0
+		lineageTag: 5f0ba5ff-373b-479c-b7dc-b6a21c93dd35
+
+	measure 'Total Successful Bookings' = SUM(fact_aggregated_bookings[successful_bookings])
+		formatString: 0
+		lineageTag: 4b8cf703-e05d-4847-bb6d-623a82ce7b59
+
+	measure 'Occupancy %' = DIVIDE([Total Successful Bookings],[Total Capacity],0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 759c891e-9128-4cfa-9641-d9ad9a715610
+
+	measure 'Average rating' = AVERAGE(fact_bookings[ratings_given])
+		lineageTag: a9f96853-264c-47ea-9c23-cfe2bddf0b46
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'No of days' = DATEDIFF(MIN(dim_date[date]),MAX(dim_date[date]),DAY)+1
+		formatString: 0
+		lineageTag: 1701919a-d2a2-4dc7-b5d7-e24a9abfa4b1
+
+	measure 'Total Cancled Bookings' = CALCULATE([Total Bookings],fact_bookings[booking_status]="Cancelled")
+		formatString: 0
+		lineageTag: b64927a5-5c0b-46a7-83f2-b75a3f2f6fce
+
+	measure 'Cancellation %' = DIVIDE([Total Cancled Bookings],[Total Bookings])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 9d573b14-0466-470a-b7e4-1fc6b0002f97
+
+	measure 'Total Checked Out' = CALCULATE([Total Bookings],fact_bookings[booking_status]="Checked Out")
+		formatString: 0
+		lineageTag: 96027509-e65f-4136-b5a2-1264d9a73bc8
+
+	measure 'Total No Show bookings' = CALCULATE([Total Bookings],fact_bookings[booking_status]="No Show")
+		formatString: 0
+		lineageTag: a14d28a9-acfa-430e-9189-96334d15f7b5
+
+	measure 'No Show %' = DIVIDE([Total No Show bookings],[Total Bookings])
+		lineageTag: 829b424e-6ba0-4f4f-9fa7-03a564b63c44
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Booking % by Platform' = DIVIDE([Total Bookings],CALCULATE([Total Bookings],ALL(fact_bookings[booking_platform])))*100
+		lineageTag: da76b619-3944-474b-97f8-aa7edb34760c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Booking % by room class' = DIVIDE([Total Bookings],CALCULATE([Total Bookings],all(dim_rooms[room_class])))*100
+		lineageTag: 15f22376-9d43-4141-8b03-bdc323af5a31
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ADR = DIVIDE([Revenue],[Total Bookings],0)
+		lineageTag: ac83004d-ee1c-4f18-8eda-c9ba5a0032b7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Realisation %' = 1-([Cancellation %]+[No Show %])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 5e29df10-c130-4c69-8550-8a872f17dabf
+
+	measure RevPAR = DIVIDE([Revenue],[Total Capacity])
+		lineageTag: 77618717-eaf6-47c7-bace-52aef3d052a1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure DBRN = DIVIDE([Total Bookings],[No of days])
+		lineageTag: 45e456cb-d90f-4bb6-a4f6-7eb50b044101
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure DSRN = DIVIDE([Total Capacity],[No of days])
+		lineageTag: 58d9b978-c1d5-427e-8054-a546961acc06
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure DURN = DIVIDE([Total Checked Out],[No of days])
+		lineageTag: 50c2fa2e-0043-4a25-88c7-359b6cba9577
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue WoW change %' = ```
+			
+			Var selv = IF(HASONEFILTER(dim_date[w]),SELECTEDVALUE(dim_date[w]),MAX(dim_date[w]))
+			var revcw = CALCULATE([Revenue],dim_date[w]= selv)
+			var revpw =  CALCULATE([Revenue],FILTER(ALL(dim_date),dim_date[w]= selv-1))
+			
+			return
+			
+			
+			DIVIDE(revcw,revpw,0)-1
+			
+			```
+		lineageTag: bab37ea7-45bc-4292-939c-5cb9f54c8c8e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Occupancy WoW change %' = ```
+			
+			Var selv = IF(HASONEFILTER(dim_date[w]),SELECTEDVALUE(dim_date[w]),MAX(dim_date[w]))
+			var revcw = CALCULATE([Occupancy %] ,dim_date[w]= selv)
+			var revpw =  CALCULATE([Occupancy %],FILTER(ALL(dim_date),dim_date[w]= selv-1))
+			
+			return
+			
+			
+			DIVIDE(revcw,revpw,0)-1
+			
+			```
+		lineageTag: fef8c84a-f7e7-4842-b9ec-3112363eb055
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'ADR WoW change %' = ```
+			
+			Var selv = IF(HASONEFILTER(dim_date[w]),SELECTEDVALUE(dim_date[w]),MAX(dim_date[w]))
+			var revcw = CALCULATE([ADR],dim_date[w]= selv)
+			var revpw =  CALCULATE([ADR],FILTER(ALL(dim_date),dim_date[w]= selv-1))
+			
+			return
+			
+			
+			DIVIDE(revcw,revpw,0)-1
+			
+			```
+		lineageTag: 4625e7e3-fa6b-4b00-bfaf-b98ec0caed38
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revpar WoW change %' = ```
+			
+			Var selv = IF(HASONEFILTER(dim_date[w]),SELECTEDVALUE(dim_date[w]),MAX(dim_date[w]))
+			var revcw = CALCULATE([RevPAR],dim_date[w]= selv)
+			var revpw =  CALCULATE([RevPAR],FILTER(ALL(dim_date),dim_date[w]= selv-1))
+			
+			return
+			
+			
+			DIVIDE(revcw,revpw,0)-1
+			
+			```
+		lineageTag: 01f030f2-b777-40c6-b982-e9b6d85cef91
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Realisation WoW change %' = ```
+			
+			Var selv = IF(HASONEFILTER(dim_date[w]),SELECTEDVALUE(dim_date[w]),MAX(dim_date[w]))
+			var revcw = CALCULATE([Realisation %],dim_date[w]= selv)
+			var revpw =  CALCULATE([Realisation %],FILTER(ALL(dim_date),dim_date[w]= selv-1))
+			
+			return
+			
+			
+			DIVIDE(revcw,revpw,0)-1
+			
+			```
+		lineageTag: d80027a2-8246-438e-b781-93595ae20fc1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'DSRN WoW change %' = ```
+			
+			Var selv = IF(HASONEFILTER(dim_date[w]),SELECTEDVALUE(dim_date[w]),MAX(dim_date[w]))
+			var revcw = CALCULATE([DSRN],dim_date[w]= selv)
+			var revpw =  CALCULATE([DSRN],FILTER(ALL(dim_date),dim_date[w]= selv-1))
+			
+			return
+			
+			
+			DIVIDE(revcw,revpw,0)-1
+			
+			```
+		lineageTag: 29b919bc-6168-4fb3-a7c4-fddb64dab420
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition key_measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

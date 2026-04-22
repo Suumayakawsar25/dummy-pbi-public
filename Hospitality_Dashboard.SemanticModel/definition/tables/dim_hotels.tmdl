@@ -1,0 +1,52 @@
+table dim_hotels
+	lineageTag: e13efdc9-d6b7-4519-8c3c-4cf2fd900a27
+
+	column property_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e67f7d2-7dc0-45e1-96ce-adbd53b9c723
+		summarizeBy: none
+		sourceColumn: property_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column property_name
+		dataType: string
+		lineageTag: 69088e03-ac2d-4c74-b912-581a465539c4
+		summarizeBy: none
+		sourceColumn: property_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: c956cad9-7686-4822-a0d7-e789e62526d4
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: b54ebc8c-beaf-461b-845d-230159fa7b9e
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_hotels = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("C:\Users\suuma\Downloads\input-files-1\Input Files"),
+				    #"C:\Users\suuma\Downloads\input-files-1\Input Files\_dim_hotels csv" = Source{[#"Folder Path"="C:\Users\suuma\Downloads\input-files-1\Input Files\",Name="dim_hotels.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"C:\Users\suuma\Downloads\input-files-1\Input Files\_dim_hotels csv",[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"property_id", Int64.Type}, {"property_name", type text}, {"category", type text}, {"city", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,44 @@
+relationship a82ef1e7-643f-4880-8399-02d9ae4b4655
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_date.date
+	toColumn: LocalDateTable_ccc1bb65-5866-43f4-b0ae-65f230fb6767.Date
+
+relationship 9c219b69-cfa9-4b68-8851-381c8ca1b4d0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_date.'mmm yy'
+	toColumn: LocalDateTable_3f0c2bae-5bb3-48b6-9d71-2bd30310a87f.Date
+
+relationship b9953c9a-3419-4174-854d-150c07bc966c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_bookings.booking_date
+	toColumn: LocalDateTable_2e65614f-ecde-42c8-9c35-fe1c080591d6.Date
+
+relationship 78958383-3f20-4270-99de-3ef9384da6e9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_bookings.checkout_date
+	toColumn: LocalDateTable_580931bb-ed4d-4ebf-bf73-0a08c28fe67d.Date
+
+relationship AutoDetected_ff57dbcc-9596-496a-b773-0c865a3c28ec
+	fromColumn: fact_aggregated_bookings.property_id
+	toColumn: dim_hotels.property_id
+
+relationship AutoDetected_bf5dfe01-1fb5-483f-a600-f559be35f3c6
+	fromColumn: fact_bookings.property_id
+	toColumn: dim_hotels.property_id
+
+relationship 8dd1d24e-8895-d1fe-ac38-a1e996eca7ff
+	fromColumn: fact_bookings.check_in_date
+	toColumn: dim_date.date
+
+relationship d0c0e5e4-3977-a7d8-56d7-dc77bb2a1fce
+	fromColumn: fact_bookings.room_category
+	toColumn: dim_rooms.room_id
+
+relationship d354afc6-1b46-f3d6-f665-ffb4e25226ae
+	fromColumn: fact_aggregated_bookings.check_in_date
+	toColumn: dim_date.date
+
+relationship 33074403-b756-884f-470a-9b6aae0d7f83
+	fromColumn: fact_aggregated_bookings.room_category
+	toColumn: dim_rooms.room_id
+

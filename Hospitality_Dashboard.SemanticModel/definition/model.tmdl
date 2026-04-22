@@ -1,0 +1,28 @@
+model Model
+	culture: en-IN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["dim_date","dim_hotels","dim_rooms","fact_aggregated_bookings","fact_bookings","key_measures"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DateTableTemplate_9c8eb1d0-9cb5-4903-9207-82bd5bf4ef70
+ref table dim_date
+ref table LocalDateTable_ccc1bb65-5866-43f4-b0ae-65f230fb6767
+ref table LocalDateTable_3f0c2bae-5bb3-48b6-9d71-2bd30310a87f
+ref table dim_hotels
+ref table dim_rooms
+ref table fact_aggregated_bookings
+ref table fact_bookings
+ref table LocalDateTable_2e65614f-ecde-42c8-9c35-fe1c080591d6
+ref table LocalDateTable_580931bb-ed4d-4ebf-bf73-0a08c28fe67d
+ref table key_measures
+
+ref cultureInfo en-IN
+
